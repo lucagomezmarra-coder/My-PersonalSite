@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luca Gomez Marra</title>
+<meta name="description" content="Finance student at ASU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#03040a; --light:#eef4ff; --ice:#a9c4f5; --warm:#ffb163; --line:rgba(150,185,255,.2);
+  --gut:clamp(22px,7vw,120px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--space);color-scheme:dark}
+body{color:var(--light);font:400 17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--warm);outline-offset:5px;border-radius:3px}
+::selection{background:var(--warm);color:var(--space)}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,h3{font-weight:560;font-stretch:125%;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+
+/* menu */
+nav{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);font-size:15px}
+nav::before{content:"";position:absolute;z-index:-1;inset:0 0 -34px;pointer-events:none;opacity:var(--veil,1);background:linear-gradient(var(--space) 58%,transparent)}
+nav a{text-decoration:none;padding:8px 0;transition:color .2s}
+nav a:hover{color:var(--warm)}
+nav .me{font-weight:560;font-stretch:115%;transition:opacity .4s,color .2s}
+nav div{display:flex;gap:clamp(16px,2.6vw,34px);color:var(--ice)}
+
+/* landing */
+#top{min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:90px var(--gut);position:relative;z-index:2}
+h1,.stop h2{isolation:isolate}
+h1{font-size:clamp(38px,4.4vw,80px);position:relative}
+#top p{margin-top:clamp(16px,2vw,28px);font-size:clamp(18px,1.7vw,25px);color:var(--ice)}
+#enter{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);text-decoration:none;font-size:16px;padding:8px 14px 26px;white-space:nowrap}
+#enter::after{content:"";position:absolute;left:50%;bottom:0;width:1.5px;height:20px;background:linear-gradient(transparent,var(--warm));animation:fall 2.2s ease-in-out infinite}
+@keyframes fall{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* stops: a plain readable list first; .fly turns them into the tunnel */
+.stop{position:relative;z-index:2;padding:9vh var(--gut)}
+.in{max-width:680px}
+.stop h2{font-size:clamp(36px,5vw,76px);position:relative}
+.role{margin-top:20px;font-size:clamp(17px,1.4vw,20px);color:var(--ice)}
+.fact{margin-top:20px;font-size:clamp(21px,2vw,29px);line-height:1.3;font-weight:480;color:var(--warm);max-width:24ch;text-wrap:balance}
+.open{display:none;margin-top:30px;font:inherit;font-weight:520;color:var(--light);background:rgba(8,14,34,.72);border:1px solid rgba(169,196,245,.5);border-radius:99px;padding:11px 22px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.open:hover{background:var(--warm);border-color:var(--warm);color:var(--space)}
+.story{margin-top:22px;max-width:60ch}
+.story p+p{margin-top:14px}
+.story h3{font-size:19px;letter-spacing:-.01em;line-height:1.3;margin-top:28px}
+.story h3+p{margin-top:6px}
+
+.fly #flight{position:relative}
+.fly #top,.fly .stop{position:fixed;inset:0;min-height:0;transform-origin:50% 50%;pointer-events:none}
+.fly #top a{pointer-events:auto}
+.fly .stop{display:flex;align-items:center;visibility:hidden;padding:80px var(--gut)}
+.fly .stop:nth-of-type(odd){justify-content:flex-end}
+.fly .stop .in{width:min(600px,46vw)}
+.fly .story{display:none}
+.fly .open{display:inline-block}
+.fly .stop.live .open{pointer-events:auto}
+.ghost{position:absolute;inset:0;pointer-events:none;color:#5f97ff;opacity:0;z-index:-1}
+#flash{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle closest-side,#e3eeff 0,#8db4ff 9%,rgba(66,118,255,.55) 24%,rgba(36,74,220,.18) 52%,transparent 100%)}
+
+/* arrival */
+#arrive{position:relative;z-index:3;padding:24vh var(--gut) 12vh}
+#arrive section{max-width:620px;scroll-margin-top:110px}
+#arrive section+section{margin-top:20vh}
+#arrive h2{font-size:clamp(40px,5.4vw,84px);margin-bottom:38px}
+ul{list-style:none}
+.many{max-width:none;font-size:clamp(18px,1.55vw,23px)}
+.many li,.many li:last-child{border:0;padding:5px 0}
+li{padding:22px 0;border-top:1px solid var(--line)}
+li:last-child{border-bottom:1px solid var(--line)}
+li h3{font-size:clamp(19px,1.7vw,24px);font-stretch:112%;letter-spacing:-.015em;line-height:1.25}
+li p{color:var(--ice);margin-top:5px}
+.soon{font-size:clamp(20px,2vw,27px);color:var(--ice)}
+.links{display:flex;flex-wrap:wrap;gap:14px 34px;font-size:clamp(20px,2vw,27px);font-weight:480}
+.links a{color:var(--warm);text-decoration-thickness:1px;text-underline-offset:7px}
+.links a:hover{color:var(--light)}
+
+/* read more */
+dialog{margin:0 0 0 auto;width:min(620px,100vw);max-width:none;height:100vh;height:100dvh;max-height:none;border:0;border-left:1px solid var(--line);background:rgba(5,8,20,.94);color:var(--light);padding:clamp(26px,5vw,60px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(2,3,10,.5)}
+dialog[open]{animation:slide .45s cubic-bezier(.16,1,.3,1)}
+@keyframes slide{from{transform:translateX(60px);opacity:0}}
+dialog h2{font-size:clamp(30px,3.4vw,46px);margin-top:44px}
+#shut{font:inherit;font-weight:520;color:var(--ice);background:none;border:0;padding:6px 0;cursor:pointer}
+#shut:hover{color:var(--warm)}
+
+@media (max-width:760px){
+  nav{font-size:14px;padding:14px var(--gut)}
+  nav .me{display:none}
+  nav div{width:100%;justify-content:space-between}
+  h1{font-size:clamp(36px,11.5vw,64px);line-height:1}
+  h1 span{display:block}
+  .fly .stop,.fly .stop:nth-of-type(odd){justify-content:flex-start}
+  .fly .stop .in{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav aria-label="Main">
+  <a class="me" href="#top">Luca Gomez Marra</a>
+  <div><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#articles">Articles</a><a href="#contact">Contact</a></div>
+</nav>
+
+<main>
+<div id="flight">
+  <header id="top">
+    <h1 data-smear><span>Luca</span> <span>Gomez</span> <span>Marra</span></h1>
+    <p>Finance student at ASU</p>
+    <a id="enter" href="#experience">Scroll to enter</a>
+  </header>
+
+  <section class="stop" id="experience"><div class="in">
+    <h2 data-smear>Ardent Advisory Group</h2>
+    <p class="fact">Incoming Investment Banking Intern</p>
+    </div></section>
+
+  <section class="stop"><div class="in">
+    <h2 data-smear>Arizona Microcredit Initiative</h2>
+    <p class="role">Head of Internal Finance, Sep 2026 to now</p>
+    <ul class="fact many">
+      <li>Growing the loan fund through 25+ grant applications</li>
+      <li>Underwriting microloans for small businesses</li>
+      <li>Advising local owners pro bono</li>
+      <li>Teaching practical business skills</li>
+    </ul>
+    <button class="open">Read more</button>
+    <div class="story">
+      <h3>Growing the loan fund</h3>
+      <p>I lead the grant and fundraising committee, which is pursuing 25+ grant applications and new revenue streams so the fund can back more businesses.</p>
+      <h3>Underwriting microloans</h3>
+      <p>I assess each application by building a financial model and credit analysis, then present my recommendation to the board.</p>
+      <h3>Pro bono consulting</h3>
+      <p>I research, design and present recommendations that underserved small-business owners across Greater Phoenix can put to work, at no cost to them.</p>
+      <h3>Business education</h3>
+      <p>I've designed and led workshops for about 50 small-business owners, with interactive tools such as a pricing sandbox.</p>
+    </div></div></section>
+
+  <section class="stop"><div class="in">
+    <h2 data-smear>Kaizen Safety Solutions</h2>
+    <p class="role">Data Analytics Intern, Jul to Sep 2026</p>
+    <p class="fact">~14,000 observations on the 2025 California wildfires</p>
+    <button class="open">Read more</button>
+    <div class="story">
+      <p>I ran statistical and quantitative analysis on about 14,000 observations, building datasets on the 2025 California wildfires.</p>
+      <p>The work looked at environmental and property data from Palisades and Altadena to find the relationships between them, and turned the findings into research intended for publication.</p>
+    </div></div></section>
+
+  <section class="stop"><div class="in">
+    <h2 data-smear>Live45 Digital</h2>
+    <p class="role">Digital Marketing Intern, Jun to Aug 2025</p>
+    <p class="fact">Conversion analysis for a website redesign</p>
+    <button class="open">Read more</button>
+    <div class="story">
+      <p>I analyzed the site's user experience and conversion rate to inform redesign recommendations, and helped with the layout and interface updates.</p>
+      <p>I also completed two Amazon Ads courses covering digital advertising strategy and campaign structure.</p>
+    </div></div></section>
+
+  <section class="stop"><div class="in">
+    <h2 data-smear>LM&amp;P Holding</h2>
+    <p class="role">Bookkeeper, Jan 2024 to now</p>
+    <p class="fact">$58,000+ in rent across 3 properties</p>
+    <button class="open">Read more</button>
+    <div class="story">
+      <p>I manage and record the monthly financial statements for three rental properties.</p>
+      <p>That means tracking rent, utilities, maintenance and operating expenses, and using property accounting software, including Stessa, to monitor cash flow and how each property is performing.</p>
+    </div></div></section>
+</div>
+
+<div id="arrive">
+  <section id="awards">
+    <h2>Awards</h2>
+    <ul>
+      <li><h3>New American University President's Scholar</h3><p>Arizona State University</p></li>
+      <li><h3>McCord Mentee</h3><p>One of 22 selected</p></li>
+      <li><h3>Hispanic Scholarship Fund Finalist</h3><p>Hispanic Scholarship Fund</p></li>
+      <li><h3>4.00 GPA</h3><p>Finance, W. P. Carey School of Business and Barrett, The Honors College</p></li>
+    </ul>
+  </section>
+  <section id="articles">
+    <h2>Articles</h2>
+    <p class="soon">Coming soon</p>
+  </section>
+  <section id="contact">
+    <h2>Say hello</h2>
+    <p class="links"><a href="mailto:lgomezma@asu.edu">Email</a><a href="https://www.linkedin.com/in/luca-gomez-marra" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/LucaGomezMarra" target="_blank" rel="noopener">X</a></p>
+  </section>
+</div>
+</main>
+<div id="flash" aria-hidden="true"></div>
+<dialog id="panel" aria-labelledby="ptitle"><button id="shut">Back to the flight</button><h2 id="ptitle"></h2><p class="role"></p><div class="story" style="display:block"></div></dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cv=$('#sky'), gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!gl)return; // page still reads as a normal document
+
+/* ---------- shaders ---------- */
+const VS=`#version 300 es
+precision highp float;
+layout(location=0) in vec4 aS; // angle, radius, z, length
+layout(location=1) in vec2 aR; // colour, brightness
+uniform float uT,uWarp,uVel,uPx; uniform vec2 uRes,uBend;
+out float vA,vC,vL,vW,vF; out vec3 vCol;
+const float D=60.,LM=34.;
+vec2 proj(vec2 p,float z){return p*1.1/z+uBend*z/(z+3.);}
+void main(){
+  float end=float(gl_VertexID&1),side=float(gl_VertexID>>1)*2.-1.;
+  float z=mod(aS.z-uT,D+LM)-LM, len=min(aS.w*uWarp*(1.+uVel),LM);
+  float a=max(z,.14),b=max(z+len,.14);
+  if(z+len<.14){gl_Position=vec4(3.,3.,0.,1.);return;}
+  vec2 p=aS.y*vec2(cos(aS.x),sin(aS.x)),h=vec2(uRes.y*.5);
+  vec2 A=proj(p,a)*h,B=proj(p,b)*h,dir=A-B; float L=length(dir);
+  dir=L>.01?dir/L:vec2(1.,0.);
+  float w=clamp(11./(a+3.),.75,mix(1.5,2.3,uWarp))*uPx*(.7+.6*aR.y),e=w*3.2;
+  vec2 q=mix(B-dir*e,A+dir*e,end)+vec2(-dir.y,dir.x)*side*e;
+  vA=mix(-e,L+e,end);vC=side*e;vL=L;vW=w;
+  float zz=mix(b,a,end);
+  vF=smoothstep(mix(D*.7,D,uWarp),mix(D*.12,D*.3,uWarp),zz)*mix(step(.62,aR.y),1.,uWarp)*(.3+.9*aR.y*aR.y);
+  vec3 deep=vec3(.13,.24,.86),blue=vec3(.27,.5,1.),ice=vec3(.66,.88,1.);
+  vec3 c=aR.x<.62?mix(deep,blue,aR.x/.62):mix(blue,ice,(aR.x-.62)/.3);
+  if(aR.x>.93)c=vec3(1.05,1.1,1.2);
+  c=mix(c,vec3(1.),smoothstep(26.,50.,zz)*.55);
+  vCol=mix(mix(c,vec3(.9,.95,1.),.7),c,uWarp);
+  gl_Position=vec4(q/(uRes*.5),0.,1.);
+}`;
+const FS=`#version 300 es
+precision highp float;
+in float vA,vC,vL,vW,vF; in vec3 vCol; out vec4 o;
+uniform vec2 uRes; uniform vec4 uFocus; uniform float uHush,uPx2;
+void main(){
+  float dx=max(max(-vA,vA-vL),0.),d=length(vec2(dx,vC))/vW;
+  float I=exp(-d*d*2.2)+.16*exp(-d*1.3);
+  vec2 f=(gl_FragCoord.xy-uFocus.xy)/uFocus.zw;           // streaks part around the text
+  I*=1.-uHush*(1.-smoothstep(.55,1.45,length(f)));
+  I*=mix(.16,1.,smoothstep(40.*uPx2,125.*uPx2,uRes.y-gl_FragCoord.y)); // keep the menu readable
+  o=vec4(vCol*I*vF,0.);
+}`;
+const PV=`#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`;
+const PF=`#version 300 es
+precision highp float; out vec4 o; uniform vec2 uRes; uniform vec3 uP; uniform float uSpin,uDim;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+void main(){
+  vec2 p=(gl_FragCoord.xy*2.-uRes)/uRes.y,q=(p-uP.xy)/uP.z; float d=length(q),aa=2.5/(uRes.y*uP.z);
+  vec3 L=normalize(vec3(.62,.62,.3)),c=vec3(0.); float disc=1.-smoothstep(1.-aa,1.+aa,d);
+  if(d<1.02){
+    vec3 N=vec3(q,sqrt(max(0.,1.-d*d))); float lit=dot(N,L);
+    vec2 uv=vec2(atan(N.x,N.z)+uSpin,asin(clamp(N.y,-1.,1.))*1.7); uv=mat2(.94,-.34,.34,.94)*uv;
+    float w=fb(uv*2.2),t=fb(vec2(uv.x*1.6+w*1.4,uv.y*5.+w*1.8));
+    vec3 s=mix(vec3(.05,.1,.3),vec3(.36,.58,.95),smoothstep(.25,.72,t)); s=mix(s,vec3(.92,.95,1.),smoothstep(.62,.85,t)*.7);
+    c=s*pow(smoothstep(-.12,1.,lit),1.25)*1.35+vec3(.006,.01,.028);
+    c+=s*vec3(1.,.5,.25)*.3*exp(-pow((lit-.02)*9.,2.));
+    c+=vec3(.3,.58,1.)*pow(1.-N.z,3.2)*smoothstep(-.3,.6,lit)*1.3;
+  }
+  float g=smoothstep(-.35,.9,dot(normalize(q+1e-5),L.xy));
+  vec3 air=vec3(.22,.46,1.)*(exp(-max(d-1.,0.)*16.)*.75+exp(-max(d-1.,0.)*4.)*.2)*g*(1.-disc);
+  o=vec4((c*disc+air)*uDim,disc);
+}`;
+function prog(v,f){const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));gl.attachShader(p,x)}
+  gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k]=gl.getUniformLocation(p,k)}return{p,u}}
+const S=prog(VS,FS),P=prog(PV,PF);
+
+const N=innerWidth<760?1900:4600, data=new Float32Array(N*6);
+for(let i=0;i<N;i++)data.set([Math.random()*6.2832,.55+Math.pow(Math.random(),.62)*10.5,Math.random()*94,3+Math.pow(Math.random(),1.6)*13,Math.random(),Math.random()],i*6);
+const va=gl.createVertexArray(),none=gl.createVertexArray();gl.bindVertexArray(va);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,24,0);gl.vertexAttribDivisor(0,1);
+gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,24,16);gl.vertexAttribDivisor(1,1);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+
+/* ---------- timeline, in screen heights ---------- */
+const top_=$('#top'),stops=$$('.stop'),flash=$('#flash'),me=$('.me'),enter=$('#enter'),panel=$('#panel');
+const FIRST=1,STEP=1.4,LEN=1.75,OUT=FIRST+STEP*(stops.length-1)+LEN-.2,END=OUT+1.75;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+let W=0,H=0,dpr=1,seenW=0,s=0,travel=0,boost=0,focus=[],hushAt=[0,0,1,1];
+
+/* light-smear copies of each title, pulled toward the vanishing point */
+const smears=new Map();
+if(!calm){
+  document.documentElement.classList.add('fly');
+  $$('[data-smear]').forEach(t=>{const html=t.innerHTML,g=[];for(let i=0;i<9;i++){const e=document.createElement('span');e.className='ghost';e.setAttribute('aria-hidden','true');e.innerHTML=html;t.append(e);g.push(e)}smears.set(t.closest('#top,.stop'),{t,g})});
+}
+function size(){
+  W=innerWidth;dpr=Math.min(devicePixelRatio||1,1.75);
+  const vh=innerHeight;
+  if(W!==seenW||Math.abs(vh-H)>130||!H){ // ignore phone address-bar wobble
+    const keep=H?scrollY/H:0;H=vh;seenW=W;
+    if(!calm){$('#flight').style.height=END*H+'px';if(keep&&keep<END)scrollTo({top:keep*H,behavior:'instant'})}
+  }
+  cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;
+  if(!calm){
+    // offsets ignore transforms, so this is each block's resting place
+    const spot=(e,root)=>{let x=0,y=0,n=e;while(n&&n!==root){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return[x,y]};
+    focus=stops.map(st=>{const b=st.firstElementChild,[x,y]=spot(b,st);return[(x+b.offsetWidth/2)*dpr,cv.height-(y+b.offsetHeight/2)*dpr,(b.offsetWidth*.62+40)*dpr,(b.offsetHeight*.66+40)*dpr]});
+    smears.forEach(({t,g},root)=>{const [x,y]=spot(t,root);g.forEach(e=>e.style.transformOrigin=`${root.clientWidth/2-x}px ${root.clientHeight/2-y}px`)});
+  }
+}
+addEventListener('resize',size);size();
+document.fonts&&document.fonts.ready.then(size);
+
+function smear(root,m){const k=smears.get(root);k.g.forEach((e,i)=>{e.style.opacity=m<.01?0:(.3*Math.min(1,m*2)*(1-i/10)).toFixed(3);e.style.transform=`scale(${1-(i+1)*.034*m})`})}
+
+function place(){ // returns how much the streaks should hush around text
+  const q=cl(s/.85),z=1-q*.93;
+  top_.style.transform=`scale(${1/z})`;top_.style.opacity=1-ss(.45,.95,q);top_.style.visibility=q>=1?'hidden':'visible';
+  smear(top_,q*2.4);enter.style.opacity=1-ss(0,.18,q);
+  me.style.opacity=ss(.7,1,s);me.style.visibility=s<.7?'hidden':'visible';
+  let hush=0;
+  stops.forEach((el,i)=>{
+    const p=(s-FIRST-i*STEP)/LEN;let k=0,o=0,m=0;
+    if(p>0&&p<1){
+      if(p<.4){const t=p/.4;k=1/(1+26*Math.pow(1-t,2.3));o=ss(.12,.6,t);m=(1-t)*2.2}
+      else if(p<.72){k=1+(p-.4)*.12;o=1}
+      else{const t=(p-.72)/.28;k=1.0384/(1-t*.9);o=1-ss(.12,.72,t);m=t*2.6}
+      const live=p>.3&&p<.76;el.classList.toggle('live',live);
+      el.style.transform=`scale(${k.toFixed(4)})`;el.style.opacity=o.toFixed(3);smear(el,m);
+      const hu=ss(.2,.4,p)*(1-ss(.72,.86,p));if(hu>hush){hush=hu;hushAt=focus[i]}
+    }
+    el.style.visibility=o>.01?'visible':'hidden';
+  });
+  const a=ss(END-.6,END,s);me.parentElement.style.setProperty("--veil",ss(END-.1,END+.25,s).toFixed(2));if(a>0){hush=a*.8;hushAt=W>760?[W*.24*dpr,cv.height*.5,W*.3*dpr,cv.height*.8]:[cv.width*.5,cv.height*.4,cv.width,cv.height*.7]}
+  return hush;
+}
+
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const goal=calm?0:scrollY/H,prev=s;s+=(goal-s)*(1-Math.exp(-dt*7));if(Math.abs(goal-s)<.0002)s=goal;
+  const v=(s-prev)/Math.max(dt,.001),reading=panel.open;
+  boost+=(Math.min(1.6,Math.abs(v)*.7)-boost)*(1-Math.exp(-dt*5));
+  const warp=calm?0:Math.pow(ss(.08,1.05,s),1.6)*(1-ss(OUT,OUT+.75,s)),e=calm?1:ss(OUT+.25,OUT+1.3,s);
+  const idle=calm?0:(.5+warp*4.5)*(reading?.2:1)*(1-e*.75);
+  travel=(travel+(s-prev)*26+idle*dt+94*4)%94;
+  const hush=calm?0:place();
+  const fl=ss(OUT+.1,OUT+.45,s)*(1-ss(OUT+.45,OUT+.95,s));flash.style.opacity=Math.min(1,fl*6).toFixed(3);flash.style.transform=`scale(${(.04+2.5*fl).toFixed(3)})`;
+
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.012,.016,.04,1);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(S.p);gl.bindVertexArray(va);
+  gl.uniform1f(S.u.uT,travel);gl.uniform1f(S.u.uWarp,warp);gl.uniform1f(S.u.uVel,boost*warp);gl.uniform1f(S.u.uPx,dpr);gl.uniform1f(S.u.uPx2,dpr);
+  gl.uniform2f(S.u.uRes,cv.width,cv.height);
+  gl.uniform2f(S.u.uBend,Math.sin(s*1.15)*.15*warp,Math.cos(s*.8+.6)*.1*warp);
+  gl.uniform4f(S.u.uFocus,...hushAt);gl.uniform1f(S.u.uHush,hush*.93);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,N);
+  if(e>0){ // the planet you drop out in front of
+    const as=cv.width/cv.height,wide=W>760,to=wide?[as*.6,-.12,Math.min(.74,as*.46)]:[as*.75,.62,.52],g=Math.pow(e,2.4);
+    gl.useProgram(P.p);gl.bindVertexArray(none);
+    gl.uniform2f(P.u.uRes,cv.width,cv.height);gl.uniform3f(P.u.uP,to[0]*e,to[1]*e,Math.max(.002,to[2]*g));
+    gl.uniform1f(P.u.uSpin,calm?0:now*.000012);gl.uniform1f(P.u.uDim,wide?1:.6);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  if(!calm)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if(calm)addEventListener('resize',()=>requestAnimationFrame(frame));
+
+/* ---------- menu + read more ---------- */
+const go=y=>scrollTo({top:y,behavior:calm?'instant':'smooth'});
+if(!calm)$$('a[href="#top"],a[href="#experience"]').forEach(a=>a.onclick=ev=>{ev.preventDefault();go(a.hash==='#top'?0:(FIRST+LEN*.55)*H)});
+if(!calm)$$('nav a[href="#awards"],nav a[href="#articles"],nav a[href="#contact"]').forEach(a=>a.onclick=ev=>{ev.preventDefault();go($(a.hash).getBoundingClientRect().top+scrollY-110)});
+$$('.open').forEach(b=>b.onclick=()=>{const c=b.parentElement;
+  $('#ptitle').textContent=c.querySelector('h2').firstChild.textContent;
+  panel.querySelector('.role').textContent=c.querySelector('.role').textContent;
+  panel.querySelector('.story').innerHTML=c.querySelector('.story').innerHTML;
+  document.documentElement.style.overflow='hidden';panel.showModal();panel.scrollTop=0});
+$('#shut').onclick=()=>panel.close();
+panel.onclick=ev=>{if(ev.target===panel&&ev.clientX<panel.getBoundingClientRect().left)panel.close()};
+panel.onclose=()=>document.documentElement.style.overflow='';
+})();
+</script>
+</body>
+</html>
